@@ -1,10 +1,17 @@
-var agora = new Date()
-var horas = agora.getHours()
-console.log(`Agora são  exatamente ${horas} horas.`)
-if(horas < 12){
-    console.log('Bom dia!')
-}   else if(horas < 18){
-    console.log('Boa tarde!')
-}   else {
-    console.log('Boa noite!')
-} 
+function carregar(){
+var txt = window.document.getElementById('txt')
+var imagem = window.document.getElementById('imagem')
+var data = new Date()
+var hora = data.getHours()
+txt.innerHTML = `Agora são ${hora} horas.`
+    if(hora >= 0 && hora < 12){
+         imagem.src = 'manha.jpg'
+         window.document.body.style.backgroundColor = '#dda448'
+    }else if(hora >= 12 && hora < 18){
+         imagem.src = 'tarde.jpg'
+          window.document.body.style.backgroundColor = '#499DDE'
+    } else {
+         imagem.src = 'noite.jpg'
+         window.document.body.style.backgroundColor = '#19232B'
+        }
+    }
